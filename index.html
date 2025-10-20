@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bulk Exchange Quiz</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="quiz-container">
+    <h1>Bulk Exchange Quiz</h1>
+    <div id="quiz"></div>
+    <button id="submit">Submit Quiz</button>
+    <div id="results"></div>
+  </div>
+
+  <script>
+    const quizData = [
+      {
+        question: "What is the main goal of Bulk Exchange?",
+        a: "Create NFTs",
+        b: "Provide colocation-grade DeFi trading performance",
+        c: "Develop a lending protocol",
+        d: "Replace traditional banks",
+        correct: "b",
+      },
+      {
+        question: "What problem does Bulk aim to solve in DeFi?",
+        a: "High gas fees only",
+        b: "Lack of liquidity pools",
+        c: "Poor on-chain trading performance",
+        d: "Missing wallet integration",
+        correct: "c",
+      },
+      {
+        question: "Which consensus mechanism does Bulk T1 use?",
+        a: "Proof of Work",
+        b: "Proof of Stake",
+        c: "Leaderless consensus",
+        d: "Byzantine fault tolerance only",
+        correct: "c",
+      },
+      {
+        question: "What does the Orderbook module manage?",
+        a: "Token minting",
+        b: "Order storage and matching",
+        c: "NFT pricing",
+        d: "Wallet authentication",
+        correct: "b",
+      },
+      {
+        question: "What is 'Finality' in Bulk Exchange?",
+        a: "When an order is matched and settled",
+        b: "When a user logs out",
+        c: "When gas fees are refunded",
+        d: "When tokens are minted",
+        correct: "a",
+      },
+      {
+        question: "What are 'Take Profit' and 'Stop Loss' orders for?",
+        a: "Reward miners",
+        b: "Manage trading risk",
+        c: "Store order data",
+        d: "Reduce funding costs",
+        correct: "b",
+      },
+      {
+        question: "What does 'Auto Deleveraging' do?",
+        a: "Removes all open orders",
+        b: "Reduces exposure in liquidation events",
+        c: "Boosts leverage",
+        d: "Deletes old trades",
+        correct: "b",
+      },
+      {
+        question: "What does 'Funding' balance in Bulk refer to?",
+        a: "Lending fees",
+        b: "Payment between long and short positions",
+        c: "Gas fee distribution",
+        d: "Token rewards",
+        correct: "b",
+      },
+      {
+        question: "How does Bulk maintain decentralization?",
+        a: "By using a centralized exchange",
+        b: "Through permissionless and censorship-resistant architecture",
+        c: "Using private nodes only",
+        d: "Requiring KYC for all users",
+        correct: "b",
+      },
+      {
+        question: "What does 'Order propagation' mean?",
+        a: "Broadcasting and syncing orders across the network",
+        b: "Creating new tokens",
+        c: "Deleting old transactions",
+        d: "Compressing data for storage",
+        correct: "a",
+      }
+    ];
+
+    const quizContainer = document.getElementById("quiz");
+    const resultsContainer = document.getElementById("results");
+    const submitButton = document.getElementById("submit");
+
+    function buildQuiz() {
+      const output = quizData.map((q, i) => {
+        return `
+          <div class="question">${i + 1}. ${q.question}</div>
+          <div class="answers">
+            <label><input type="radio" name="question${i}" value="a"> ${q.a}</label><br>
+            <label><input type="radio" name="question${i}" value="b"> ${q.b}</label><br>
+            <label><input type="radio" name="question${i}" value="c"> ${q.c}</label><br>
+            <label><input type="radio" name="question${i}" value="d"> ${q.d}</label><br>
+          </div>
+        `;
+      });
+      quizContainer.innerHTML = output.join("");
+    }
+
+    function showResults() {
+      const answerContainers = quizContainer.querySelectorAll(".answers");
+      let score = 0;
+
+      quizData.forEach((q, i) => {
+        const answerContainer = answerContainers[i];
+        const selector = `input[name=question${i}]:checked`;
+        const userAnswer = (answerContainer.querySelector(selector) || {}).value;
+
+        if (userAnswer === q.correct) {
+          score++;
+          answerContainers[i].style.color = "green";
+        } else {
+          answerContainers[i].style.color = "red";
+        }
+      });
+
+      resultsContainer.innerHTML = `<h2>You scored ${score} out of ${quizData.length}</h2>`;
+    }
+
+    buildQuiz();
+    submitButton.addEventListener("click", showResults);
+  </script>
+
+  <!-- ✅ Vercel Speed Insights -->
+  <script defer src="https://cdn.vercel-insights.com/v1/script.debug.js"></script>
+</body>
+</html>
