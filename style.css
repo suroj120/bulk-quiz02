@@ -1,0 +1,101 @@
+/* === style.css === */
+/* Professional Clean Edu Theme */
+
+body {
+  font-family: "Poppins", sans-serif;
+  background: #f7faff;
+  color: #333;
+  margin: 0;
+  padding: 0;
+}
+
+.quiz-container {
+  max-width: 700px;
+  background: #fff;
+  margin: 60px auto;
+  padding: 40px 50px;
+  border-radius: 16px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+  text-align: left;
+  transition: 0.3s ease-in-out;
+}
+
+.quiz-container:hover {
+  transform: translateY(-3px);
+}
+
+h1 {
+  text-align: center;
+  color: #0056b3;
+  font-size: 2rem;
+  margin-bottom: 25px;
+  letter-spacing: 0.5px;
+}
+
+.question {
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: #222;
+  margin: 25px 0 10px;
+}
+
+.answers label {
+  display: block;
+  background: #f0f4ff;
+  padding: 10px 15px;
+  margin: 6px 0;
+  border-radius: 8px;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: all 0.25s ease;
+}
+
+.answers label:hover {
+  background: #e1ebff;
+  border-color: #b3c7ff;
+}
+
+input[type="radio"] {
+  margin-right: 10px;
+  accent-color: #0056b3;
+}
+
+#submit {
+  display: block;
+  width: 100%;
+  background: #0056b3;
+  color: #fff;
+  border: none;
+  padding: 14px;
+  margin-top: 30px;
+  font-size: 1.05rem;
+  font-weight: 600;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+#submit:hover {
+  background: #004099;
+  transform: translateY(-2px);
+}
+
+#results {
+  text-align: center;
+  margin-top: 30px;
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: #0056b3;
+}
+
+@media (max-width: 600px) {
+  .quiz-container {
+    padding: 25px 20px;
+  }
+  h1 {
+    font-size: 1.7rem;
+  }
+  .question {
+    font-size: 1rem;
+  }
+}
